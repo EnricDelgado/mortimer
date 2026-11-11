@@ -37,7 +37,7 @@ def compose() -> dict:
 
 def test_servicios(compose):
     assert compose["name"] == "mortimer-staging"
-    assert set(compose["services"]) == {"core", "prueba-stg", "calendario-stg"}
+    assert set(compose["services"]) == {"core", "prueba-stg", "calendario-stg", "canal-telegram-stg"}
     assert compose["services"]["core"]["build"] == "./core"
     assert compose["services"]["prueba-stg"]["build"] == "./modules/prueba"
     assert compose["services"]["calendario-stg"]["build"] == "./modules/calendario"
