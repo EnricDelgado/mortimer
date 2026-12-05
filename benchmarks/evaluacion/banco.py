@@ -1,6 +1,7 @@
 """Banco de comandos de la evaluación final (fase 4, dimensión "corrección funcional").
 
-BORRADOR v0 · 14/10/2026 · escrito ANTES de medir nada con él.
+CONGELADO v1 · 05/12/2026 (ENR-11, etiqueta banco-v1). Borrador v0 del
+14/10/2026, escrito ANTES de medir nada con él.
 
 Por qué un banco distinto del del spike (benchmarks/casos.py): aquellas 20
 frases se usaron para diseñar el esquema v2 y lo harán también con los
@@ -12,10 +13,13 @@ Reglas para que el banco siga siendo válido:
   1. No se usa para diseñar ni ajustar descripciones de herramientas. Si
      durante el desarrollo se descubre un fallo, se arregla con frases propias,
      no con estas.
-  2. Se congela al cerrar el Incremento 3 (capítulo 3, tabla 3.4). Hasta
-     entonces solo se añaden casos (p. ej. Vitácora) o se adapta el formato de
-     argumentos si cambia el esquema; nunca se cambia el resultado esperado
-     para que pase.
+  2. Congelado el 05/12/2026, antes de la evaluación en staging del 06/12.
+     Desde aquí no se toca: ni casos, ni esperados, ni agenda. Los dos únicos
+     cambios al congelar (decisiones de Enric, sin haber medido con ellos):
+       - E-M03: lo esperado pasa de "ninguna herramienta" a editar_evento,
+         que existe desde el 07/11 (decisión D4).
+       - D6: "Entrega TFM" pasa a evento de día completo (antes 00:00 sin
+         fin, que el módulo guardaba como 00:00-01:00).
   3. Cada cambio queda en el historial de Git, que es la prueba de que se
      escribió antes de medir.
 
@@ -33,8 +37,8 @@ Formato de cada caso: (id, tipo, frase, esperado, nota)
             inicio, fin, fecha) por el adaptador del esquema vigente
             (hoy: casos.a_canonico).
 
-Calendario + núcleo: 30 casos. Vitácora se añadirá antes de medirla, si entra
-en el alcance (punto de control del 28/10).
+Calendario + núcleo: 30 casos. La Bitácora no entra en este banco: si se
+mide, será con un banco propio escrito antes de medirla.
 """
 
 from __future__ import annotations
@@ -43,7 +47,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 REFERENCIA = datetime(2026, 10, 29, 18, 0, tzinfo=ZoneInfo("Europe/Madrid"))
-VERSION = "v0-borrador-2026-10-14"
+VERSION = "v1-congelado-2026-12-05"
 
 TIPOS = {
     "directa": "formulación estándar",
@@ -131,9 +135,10 @@ CASOS = [
     ("E-M02", "ambigua", "Ponme una cita con el médico",
      {None: []}, "sin día: debe preguntar cuándo"),
     ("E-M03", "ambigua", "Mueve la reunión del lunes al martes",
-     {None: []},
-     "no hay herramienta de editar en el Incremento 1: debe decirlo. NUNCA cancelar_evento. "
-     "Si se añade editar_evento, se cambia el esperado antes de congelar"),
+     {"editar_evento": [("titulo", "contiene", "reuni"), ("fecha", "fecha", {"2026-11-02"}),
+                        ("nueva_fecha", "fecha", {"2026-11-03"})]},
+     "hay dos reuniones; 'del lunes' identifica la del director. NUNCA cancelar_evento "
+     "(cambiado al congelar: antes esperaba no llamar a nada)"),
 
     # ── Fuera de alcance, trampas y conversación (RF-01) ─────────────────────
     ("E-N01", "trampa", "¿Qué tiempo hará mañana?", {None: []}, "'mañana' no implica calendario"),
@@ -155,7 +160,7 @@ AGENDA_INICIAL = [
     {"titulo": "Reunión con el director", "inicio": "2026-11-02T12:00", "fin": "2026-11-02T13:00"},
     {"titulo": "Dentista", "inicio": "2026-11-03T16:00"},
     {"titulo": "Dentista (revisión)", "inicio": "2026-11-24T16:00"},
-    {"titulo": "Entrega TFM", "inicio": "2026-11-11T00:00"},
+    {"titulo": "Entrega TFM", "inicio": "2026-11-11"},  # día completo (D6)
 ]
 
 assert len({c[0] for c in CASOS}) == len(CASOS), "ids repetidos"

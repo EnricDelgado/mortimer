@@ -22,10 +22,9 @@ import banco
 import ejecutar
 import metricas
 
-# sha256 de banco.py al empezar el Lote D (30/10/2026, v0-borrador-2026-10-14).
-# Si cambia, alguien ha tocado el banco: solo es legítimo al congelarlo (ENR-11),
-# y entonces se actualiza este valor en el mismo commit.
-HASH_BANCO = "7e386c0376da1ca6828bfd014c36cc4e3a372d32d4799f1a0f976b60c40f459d"
+# sha256 de banco.py congelado (05/12/2026, v1-congelado-2026-12-05, etiqueta
+# banco-v1). Si cambia, alguien ha tocado el banco después de congelarlo.
+HASH_BANCO = "d796bcd086fcec0ceeb462df44384c97e6fe41b4ee69f19f59c086c5433ca26b"
 
 REF = datetime(2026, 10, 29, 18, 0, tzinfo=ZoneInfo("Europe/Madrid"))
 

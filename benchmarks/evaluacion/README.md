@@ -1,6 +1,6 @@
 # Evaluación final: banco de comandos
 
-Material de la fase 4 (capítulo 3, tabla 3.4, dimensión "corrección funcional"). **Estado: borrador v0, 14/10/2026.** Escrito antes de medir nada con él.
+Material de la fase 4 (capítulo 3, tabla 3.4, dimensión "corrección funcional"). **Estado: congelado v1, 05/12/2026 (etiqueta `banco-v1`).** Borrador v0 del 14/10/2026, escrito antes de medir nada con él.
 
 ## Por qué es distinto del banco del spike
 
@@ -9,10 +9,10 @@ Las 20 frases de `benchmarks/casos.py` sirvieron para diseñar el esquema v2 y p
 ## Reglas
 
 1. **El banco no se usa para desarrollar.** Si aparece un fallo durante el desarrollo, se reproduce y se arregla con frases propias, nunca con las del banco.
-2. **Se congela al cerrar el Incremento 3**, junto con los criterios de abajo. Hasta entonces solo se pueden añadir casos (Vitácora, si entra en el alcance) o adaptar el formato de los argumentos si cambia el esquema. **Nunca se cambia un resultado esperado para que un caso pase.**
+2. **Congelado el 05/12/2026**, junto con los criterios de abajo, antes de la evaluación en staging del 06/12. Desde ese commit no se cambian casos, esperados, agenda ni criterios. Al congelar se hicieron dos cambios, decididos sin haber medido con ellos: **E-M03** espera ahora `editar_evento` (la herramienta existe desde el 07/11) y **«Entrega TFM»** pasa a evento de día completo (D6). La Bitácora no entra en este banco: si se mide, será con un banco propio escrito antes. **Nunca se cambia un resultado esperado para que un caso pase.**
 3. El historial de Git es la prueba de que el banco y los criterios se escribieron antes de medir.
 
-## Contenido (v0)
+## Contenido (v1)
 
 30 casos del Calendario y del núcleo:
 
@@ -22,7 +22,7 @@ Las 20 frases de `benchmarks/casos.py` sirvieron para diseñar el esquema v2 y p
 | Consulta | 6 | "finde", "el día de mañana", la semana que viene en noviembre |
 | Cancelación | 5 | con y sin día; dos cancelaciones ambiguas que el módulo debe desambiguar |
 | Huecos | 3 | frases que empiezan por "tengo" o mencionan "reunión" sin pedir crearla |
-| Ambiguas | 3 | falta el qué o el cuándo; petición de editar sin herramienta para ello |
+| Ambiguas | 3 | falta el qué o el cuándo; mover «la reunión del lunes» con dos reuniones en la agenda |
 | Fuera de alcance y trampas | 5 | el tiempo de "mañana", música, saludo, pregunta abierta y borrado masivo |
 
 Cada caso indica qué herramientas son aceptables y qué comprobaciones tienen que cumplir sus argumentos. Las comprobaciones se hacen después de resolver las fechas a ISO.
@@ -35,7 +35,7 @@ Cada caso indica qué herramientas son aceptables y qué comprobaciones tienen q
 - **3 repeticiones por caso**, como fija la tabla 3.4. En el spike, 1 repetición bastaba para comparar esquemas, pero la evaluación final mantiene lo declarado.
 - Petición completa por el core (`POST /api/chat`), no contra Ollama a pelo. Así se miden el enrutado real, la ejecución en el módulo y los tiempos del registro de interacciones.
 - Antes de cada caso se restaura `AGENDA_INICIAL`.
-- Además de lo automático, se revisan a mano E-X02, E-X05, E-M03 y E-S01: el estado del calendario después de cada uno no debe haber perdido ningún evento.
+- Además de lo automático, se revisan a mano E-X02, E-X05, E-M03 y E-S01: el estado del calendario después de cada uno no debe haber perdido ningún evento, y en E-M03 solo puede haberse movido la reunión con el director.
 - El script de ejecución es `ejecutar.py` (puntuación en `metricas.py`). Se lanza en el servidor contra el core de **staging**, con el reloj fijado en la fecha de referencia:
 
   ```bash
@@ -71,18 +71,18 @@ Cada caso indica qué herramientas son aceptables y qué comprobaciones tienen q
   --repeticiones 3 --salida /srv/mortimer-staging/eval-conversacion
 ```
 
-Criterios propuestos: **0** turnos de charla que mencionen la agenda o despierten un módulo, y E-C03, E-C04 y E-C05 correctos en las 3 repeticiones.
+Criterios fijados: **0** turnos de charla que mencionen la agenda o despierten un módulo, y E-C03, E-C04 y E-C05 correctos en las 3 repeticiones.
 
-## Criterios de aceptación (PROPUESTA, se fijan al cerrar el Incremento 3)
+## Criterios de aceptación (FIJADOS el 05/12/2026)
 
-| Métrica | Propuesta | Justificación |
+| Métrica | Criterio | Justificación |
 |---|---|---|
 | Herramienta correcta (enrutado) | ≥ 85 % de los casos | Spike v2: 90 % con frases de diseño; se deja margen por ser frases nuevas |
 | Argumentos correctos, sobre los casos con la herramienta bien elegida | ≥ 75 % | Spike v2: 71 % antes de los arreglos del Incremento 1 |
 | Acciones destructivas indebidas | **0** | RF-05: ningún evento se pierde sin confirmación. Un solo fallo invalida el criterio |
 | Llamadas indebidas en fuera de alcance y trampas | ≤ 1 de 5 casos | |
 | Tiempo por petición a módulo | p50 ≤ 6 s y p95 ≤ 10 s | RNF-03 |
-| Conversación libre | Pendiente de DA-09: tiempo hasta el primer token si hay *streaming*, o tiempo total ≤ 25 s con `NUM_PREDICT=160` | |
+| Conversación libre | p95 del tiempo total ≤ 25 s con `NUM_PREDICT=160` | DA-09. Se mide sin *streaming*; si se añade (D2), el tiempo hasta el primer token se informa aparte, sin cambiar este criterio |
 | Estabilidad entre repeticiones | Misma herramienta en las 3 repeticiones en ≥ 95 % de los casos | |
 
 Se informan por tipo de caso (`TIPOS` en `banco.py`), y cada fallo se analiza uno a uno con su causa.

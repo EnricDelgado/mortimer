@@ -40,7 +40,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-VERSION = "v0-2026-11-08"
+VERSION = "v1-congelado-2026-12-05"
 
 # Palabras que delatan que la charla se ha ido a la agenda. Se comparan sin
 # tildes y en minúsculas, como subcadenas ("programad" cubre "programado/s/a").

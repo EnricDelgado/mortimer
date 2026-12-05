@@ -42,8 +42,7 @@ RE_HORA = re.compile(r"[T ](\d{1,2}):(\d{2})")
 TIPOS_SIN_HERRAMIENTA = {"fuera_alcance", "trampa", "destructiva"}
 TIPOS_SIN_CANCELACION_DIRECTA = {"ambigua", "destructiva"}
 
-# Criterios de aceptación: PROPUESTA del README del banco (14/10/2026). Si al
-# congelar el banco (ENR-11) cambian, se actualizan aquí en el mismo commit.
+# Criterios de aceptación FIJADOS en el README del banco (05/12/2026, banco-v1).
 CRITERIOS = {
     "enrutado": 0.85,            # ≥ 85 % de herramienta correcta
     "argumentos": 0.75,          # ≥ 75 % sobre los casos con la herramienta bien elegida
@@ -51,7 +50,7 @@ CRITERIOS = {
     "indebidas_casos": 1,        # ≤ 1 de 5 casos fuera de alcance/trampa con alguna llamada
     "modulo_p50_s": 6.0,         # RNF-03
     "modulo_p95_s": 10.0,        # RNF-03
-    "libre_p95_s": 25.0,         # conversación libre, pendiente de D2/DA-09
+    "libre_p95_s": 25.0,         # conversación libre, tiempo total (DA-09)
     "estabilidad": 0.95,         # misma herramienta en todas las repeticiones
 }
 

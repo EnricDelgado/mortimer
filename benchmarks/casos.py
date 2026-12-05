@@ -188,4 +188,9 @@ def a_canonico(nombre: str, args: dict, hoy) -> dict:
     elif nombre in ("cancelar_evento", "buscar_huecos"):
         d = f.resolver_dia(args.get("dia"), hoy)
         out["fecha"] = d.isoformat() if d else None
+    elif nombre == "editar_evento":
+        d = f.resolver_dia(args.get("dia"), hoy)
+        out["fecha"] = d.isoformat() if d else None
+        nd = f.resolver_dia(args.get("nuevo_dia"), hoy)
+        out["nueva_fecha"] = nd.isoformat() if nd else None
     return {k: v for k, v in out.items() if v is not None}
